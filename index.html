@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Piyush Fokvat - Frontend Developer</title>
+    <link href="styles.css" rel="stylesheet" />
+    <script type="module" src="index.js" defer></script>
+  </head>
+  <body>
+    <header class="nav" id="siteNav">
+      <a href="#tops" class="user">
+        <span class="initials">PF</span>Piyush Fokvat</a
+      >
+      <nav class="nav-item">
+        <a>About</a>
+        <a>Skills</a>
+        <a>Work</a>
+        <a>Contact</a>
+      </nav>
+      <div class="head-btn-container">
+        <a class="btn btn-secondary">Résumé</a>
+        <a class="btn btn-primary">Let's Talk</a>
+      </div>
+    </header>
+    <main>
+      <section>Intro</section>
+      <section>Experience</section>
+      <section>Skills</section>
+      <section>Projects</section>
+      <section>Contacts</section>
+
+      <button class="btn btn-primary" id="display-form">Display Form</button>
+
+      <div class="contact-form hidden">
+        <div class="form-intro">
+          This is the time I want me to be best FE developer.
+        </div>
+        <div class="form-name"><span id="name"></span></div>
+        <!-- <form action="https://formspree.io/f/xayvkwqv" method="POST">
+          <fieldset class="form-fieldset">
+            <legend class="form-legend">Contact Me</legend>
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required />
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required />
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" rows="20" required></textarea>
+            <button type="submit" class="btn btn-primary">Submit</button>
+          </fieldset>
+        </form> -->
+      </div>
+      
+      <div class="container">
+        <div class="loading">Loading...</div>
+        <ul class="form-list"></ul>
+      </div>
+    </main>
+    <footer>© Piyush Fokvat</footer>
+  </body>
+</html>
