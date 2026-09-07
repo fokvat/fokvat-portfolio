@@ -1,692 +1,211 @@
-"use strict";
+// Year
+document.getElementById("year").textContent = new Date().getFullYear();
 
-import { fetchData, emailInput, FormList } from "./util.js";
-import analytics from "./analytics-sdk/Analytics.js";
-const element = document.getElementById("display-form");
-const formContainer = document.getElementsByClassName("contact-form")[0];
-
-element.addEventListener("click", async () => {
-  const isHidden = formContainer.classList.toggle("hidden");
-
-  analytics.trackEvent("FORM_VISIBILITY_TOGGLED", { isHidden });
-  analytics.trackEvent("page_view", { isHidden });
-  analytics.trackEvent("button_click", { isHidden });
-  analytics.trackEvent("product_view", { isHidden });
-  analytics.trackEvent("add_to_cart", { isHidden: !isHidden });
-
-  if (isHidden) {
-    return;
-  }
-
-  const name = await fetchData();
-
-  if (name) {
-    const nameElement = document.getElementById("name");
-    nameElement.textContent = `Hello, ${name}!`;
-  }
-
-  const form = document.createElement("form");
-
-  form.setAttribute("action", "https://formspree.io/f/xayvkwqv");
-
-  form.setAttribute("method", "POST");
-
-  const fieldset = document.createElement("fieldset");
-  fieldset.classList.add("form-fieldset");
-
-  const legend = document.createElement("legend");
-  legend.classList.add("form-legend");
-  legend.textContent = "Contact Me";
-
-  const nameLabel = document.createElement("label");
-  nameLabel.setAttribute("for", "name");
-  nameLabel.textContent = "Name:";
-
-  const nameInput = document.createElement("input");
-  nameInput.setAttribute("type", "text");
-  nameInput.setAttribute("name", "name");
-  nameInput.setAttribute("id", "name");
-  nameInput.setAttribute("required", true);
-
-  const emailLabel = document.createElement("label");
-  emailLabel.setAttribute("for", "email");
-  emailLabel.textContent = "Email:";
-
-  const messageLabel = document.createElement("label");
-  messageLabel.setAttribute("for", "message");
-  messageLabel.textContent = "Message:";
-
-  const messageTextarea = document.createElement("textarea");
-  messageTextarea.setAttribute("name", "message");
-  messageTextarea.setAttribute("id", "message");
-  messageTextarea.setAttribute("required", true);
-  messageTextarea.setAttribute("rows", "4");
-
-  const submitButton = document.createElement("button");
-  submitButton.setAttribute("type", "submit");
-  submitButton.textContent = "Send";
-  submitButton.classList.add("submit-button");
-
-  // Handle form submission
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    const formData = new FormData(form);
-    const data = Object.fromEntries(formData.entries());
-
-    console.log(data);
-  });
-
-  fieldset.appendChild(legend);
-  fieldset.appendChild(nameLabel);
-  fieldset.appendChild(nameInput);
-  fieldset.appendChild(emailLabel);
-  fieldset.appendChild(emailInput);
-  fieldset.appendChild(messageLabel);
-  fieldset.appendChild(messageTextarea);
-  fieldset.appendChild(submitButton);
-
-  form.appendChild(fieldset);
-  formContainer.appendChild(form);
+// Nav scroll state
+const navEl = document.getElementById("siteNav");
+window.addEventListener("scroll", () => {
+  navEl.classList.toggle("scrolled", window.scrollY > 12);
 });
 
-// Create another element
-const newElement = document.createElement("div");
-
-newElement.style.backgroundColor = "#f0f0f0";
-newElement.style.padding = "20px";
-newElement.style.borderRadius = "5px";
-newElement.style.marginTop = "20px";
-
-formContainer.appendChild(newElement);
-
-console.log("New element created:", formContainer.getAttribute("class"));
-
-console.log(location);
-console.log(navigator);
-
-// // ==========================================
-// // Configuration
-// // ==========================================
-
-// const ITEM_HEIGHT = 50;
-// const OVERSCAN = 5;
-// const ITEMS_PER_PAGE = 20;
-
-// // ==========================================
-// // State
-// // ==========================================
-
-// let items = [];
-// let page = 1;
-// let isLoading = false;
-// let hasMore = true;
-
-// // ==========================================
-// // DOM Elements
-// // ==========================================
-
-// const container = document.querySelector(".container");
-
-// const loadingElement = container.querySelector(".loading");
-
-// const formList = container.querySelector(".form-list");
-
-// // ==========================================
-// // Virtual Container
-// // ==========================================
-
-// const virtualContainer = document.createElement("div");
-
-// virtualContainer.classList.add("virtual-container");
-
-// formList.appendChild(virtualContainer);
-
-// // ==========================================
-// // Render Container
-// // ==========================================
-// //
-// // This contains ONLY the currently visible
-// // list items.
-// //
-// // We keep virtualContainer separate so that
-// // clearing the rendered items doesn't remove
-// // the sentinel.
-// //
-
-// const renderContainer = document.createElement("div");
-
-// renderContainer.classList.add("render-container");
-
-// renderContainer.style.position = "absolute";
-// renderContainer.style.top = "0";
-// renderContainer.style.left = "0";
-// renderContainer.style.right = "0";
-
-// virtualContainer.appendChild(renderContainer);
-
-// // ==========================================
-// // Fetch Data
-// // ==========================================
-
-// const fetchList = async (start, end) => {
-//   return new Promise((resolve) => {
-//     setTimeout(() => {
-//       resolve(FormList(start, end));
-//     }, 800);
-//   });
-// };
-
-// // ==========================================
-// // IntersectionObserver
-// // ==========================================
-
-// const options = {
-//   root: formList,
-//   rootMargin: "20px",
-//   threshold: 0.5,
-// };
-
-// const observer = new IntersectionObserver((entries) => {
-//   entries.forEach((entry) => {
-//     if (entry.isIntersecting) {
-//       console.log("Sentinel is visible. Fetching more items...");
-//       observer.unobserve(entry.target);
-//       page++;
-//       console.log("Current page:", page);
-//       handleFetchList();
-//     }
-//   });
-// }, options);
-
-// // ==========================================
-// // Create / Update Sentinel
-// // ==========================================
-
-// let sentinel = null;
-
-// const updateSentinel = () => {
-//   // Remove previous sentinel
-
-//   if (sentinel) {
-//     observer.unobserve(sentinel);
-//     sentinel.remove();
-//     sentinel = null;
-//   }
-
-//   // If there aren't enough items,
-//   // don't create a sentinel.
-
-//   if (items.length < 5) {
-//     return;
-//   }
-
-//   // Create new sentinel
-
-//   sentinel = document.createElement("li");
-//   sentinel.classList.add("sentinel");
-//   sentinel.textContent = "...and more";
-
-//   // Position sentinel 5 items
-//   // before the end of the loaded data
-
-//   const sentinelIndex = items.length - 5;
-
-//   sentinel.style.position = "absolute";
-
-//   sentinel.style.top = `${sentinelIndex * ITEM_HEIGHT}px`;
-
-//   sentinel.style.height = `${ITEM_HEIGHT}px`;
-
-//   sentinel.style.left = "0";
-
-//   sentinel.style.right = "0";
-
-//   virtualContainer.appendChild(sentinel);
-
-//   // Start observing
-
-//   observer.observe(sentinel);
-// };
-
-// // ==========================================
-// // Virtual List Rendering
-// // ==========================================
-
-// const renderVirtualList = () => {
-//   const scrollTop = formList.scrollTop;
-
-//   const viewportHeight = formList.clientHeight;
-
-//   // ----------------------------------------
-//   // Calculate visible range
-//   // ----------------------------------------
-
-//   const visibleCount = Math.ceil(viewportHeight / ITEM_HEIGHT);
-
-//   const startIndex = Math.max(
-//     0,
-//     Math.floor(scrollTop / ITEM_HEIGHT) - OVERSCAN,
-//   );
-
-//   const endIndex = Math.min(
-//     startIndex + visibleCount + OVERSCAN * 2,
-
-//     items.length,
-//   );
-
-//   console.log("Rendering:", startIndex, "→", endIndex);
-
-//   // ----------------------------------------
-//   // Set total virtual height
-//   // ----------------------------------------
-
-//   virtualContainer.style.height = `${items.length * ITEM_HEIGHT}px`;
-
-//   // ----------------------------------------
-//   // Remove only rendered items
-//   // ----------------------------------------
-
-//   renderContainer.innerHTML = "";
-
-//   // ----------------------------------------
-//   // Render visible items only
-//   // ----------------------------------------
-
-//   for (let i = startIndex; i < endIndex; i++) {
-//     const listItem = document.createElement("li");
-
-//     listItem.textContent = items[i];
-
-//     listItem.classList.add("form-list-item");
-
-//     listItem.style.position = "absolute";
-
-//     listItem.style.top = `${i * ITEM_HEIGHT}px`;
-
-//     listItem.style.height = `${ITEM_HEIGHT}px`;
-
-//     listItem.style.left = "0";
-
-//     listItem.style.right = "0";
-
-//     renderContainer.appendChild(listItem);
-//   }
-
-//   // ----------------------------------------
-//   // Update sentinel
-//   // ----------------------------------------
-
-//   updateSentinel();
-// };
-
-// // ==========================================
-// // Fetch Next Page
-// // ==========================================
-
-// const handleFetchList = async () => {
-//   // Prevent duplicate API requests
-
-//   if (isLoading || !hasMore) {
-//     return;
-//   }
-
-//   isLoading = true;
-
-//   try {
-//     loadingElement.style.display = "block";
-
-//     formList.style.display = "block";
-
-//     // --------------------------------------
-//     // Calculate pagination
-//     // --------------------------------------
-
-//     const start = (page - 1) * ITEMS_PER_PAGE;
-
-//     const end = page * ITEMS_PER_PAGE;
-
-//     console.log(`Fetching items ${start} → ${end}`);
-
-//     // --------------------------------------
-//     // Fetch data
-//     // --------------------------------------
-
-//     const list = await fetchList(start, end);
-
-//     // --------------------------------------
-//     // Check whether more data exists
-//     // --------------------------------------
-
-//     if (!list || list.length === 0) {
-//       hasMore = false;
-
-//       return;
-//     }
-
-//     // --------------------------------------
-//     // Add new items
-//     // --------------------------------------
-
-//     items = [...items, ...list];
-
-//     console.log("Total loaded items:", items.length);
-
-//     // --------------------------------------
-//     // Render virtual list
-//     // --------------------------------------
-
-//     renderVirtualList();
-//   } catch (error) {
-//     console.error("Error fetching list:", error);
-//   } finally {
-//     isLoading = false;
-
-//     loadingElement.style.display = "none";
-//   }
-// };
-
-// // ==========================================
-// // Scroll Listener
-// // ==========================================
-// //
-// // IMPORTANT:
-// // Add this ONLY ONCE.
-// // Don't put this inside handleFetchList().
-// //
-
-// formList.addEventListener("scroll", renderVirtualList);
-
-// // ==========================================
-// // Initial Load
-// // ==========================================
-
-// handleFetchList();
-
-// ==========================================
-// Configuration
-// ==========================================
-
-const ITEM_HEIGHT = 50;
-const OVERSCAN = 5;
-const ITEMS_PER_PAGE = 20;
-const LOAD_MORE_THRESHOLD = 5;
-
-// ==========================================
-// State
-// ==========================================
-
-let items = [];
-let page = 1;
-
-let isLoading = false;
-let hasMore = true;
-
-// ==========================================
-// DOM
-// ==========================================
-
-const container = document.querySelector(".container");
-
-const loadingElement = container.querySelector(".loading");
-
-const formList = container.querySelector(".form-list");
-
-// ==========================================
-// Virtual Container
-// ==========================================
-
-const virtualContainer = document.createElement("div");
-
-virtualContainer.classList.add("virtual-container");
-
-virtualContainer.style.position = "relative";
-
-formList.appendChild(virtualContainer);
-
-// ==========================================
-// Fake API
-// ==========================================
-
-const fetchList = async (start, end) => {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve(FormList(start, end));
-    }, 800);
-  });
-};
-
-// ==========================================
-// Render Virtual List
-// ==========================================
-
-const renderVirtualList = () => {
-  const scrollTop = formList.scrollTop;
-
-  const viewportHeight = formList.clientHeight;
-
-  // ----------------------------------------
-  // Calculate visible range
-  // ----------------------------------------
-
-  const visibleCount = Math.ceil(viewportHeight / ITEM_HEIGHT);
-
-  const startIndex = Math.max(
-    0,
-
-    Math.floor(scrollTop / ITEM_HEIGHT) - OVERSCAN,
+// Mobile menu
+const hamburger = document.getElementById("hamburger");
+const mobileMenu = document.getElementById("mobileMenu");
+hamburger.addEventListener("click", () => mobileMenu.classList.toggle("open"));
+mobileMenu
+  .querySelectorAll("a")
+  .forEach((a) =>
+    a.addEventListener("click", () => mobileMenu.classList.remove("open")),
   );
 
-  const endIndex = Math.min(
-    startIndex + visibleCount + OVERSCAN * 2,
+// Scroll reveal
+const revealEls = document.querySelectorAll(".reveal");
+const io = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add("in");
+        io.unobserve(e.target);
+      }
+    });
+  },
+  { threshold: 0.15 },
+);
+revealEls.forEach((el) => io.observe(el));
 
-    items.length,
-  );
+// Skill bars animate on view
+const skillRows = document.querySelectorAll(".skill-row");
+const skillIO = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        const fill = e.target.querySelector(".bar-fill");
+        fill.style.width = e.target.dataset.level + "%";
+        skillIO.unobserve(e.target);
+      }
+    });
+  },
+  { threshold: 0.4 },
+);
+skillRows.forEach((el) => skillIO.observe(el));
 
-  console.log(`Rendering ${startIndex} → ${endIndex}`);
+// Typing code line
+const codeLine = document.getElementById("codeLine");
+const phrases = [
+  'const role = "Full Stack Developer";',
+  'const stack = ["React", "TypeScript", "Node.js"];',
+  'const status = "Open to work";',
+];
+let pi = 0,
+  ci = 0,
+  deleting = false;
 
-  // ----------------------------------------
-  // Create total virtual height
-  // ----------------------------------------
+function renderCode(text) {
+  // simple syntax coloring: highlight the string in quotes
+  const parts = text.split(/(".*?")/);
+  codeLine.innerHTML =
+    parts
+      .map((p) => {
+        if (p.startsWith('"')) return '<span class="str">' + p + "</span>";
+        if (p.includes("const"))
+          return p.replace("const", '<span class="key">const</span>');
+        return p;
+      })
+      .join("") + '<span class="caret"></span>';
+}
 
-  virtualContainer.style.height = `${items.length * ITEM_HEIGHT}px`;
-
-  // ----------------------------------------
-  // Remove currently rendered DOM nodes
-  // ----------------------------------------
-
-  virtualContainer.innerHTML = "";
-
-  // ----------------------------------------
-  // Render only visible items
-  // ----------------------------------------
-
-  for (let i = startIndex; i < endIndex; i++) {
-    const listItem = document.createElement("li");
-
-    listItem.textContent = items[i];
-
-    listItem.classList.add("form-list-item");
-
-    listItem.style.position = "absolute";
-
-    listItem.style.top = `${i * ITEM_HEIGHT}px`;
-
-    listItem.style.height = `${ITEM_HEIGHT}px`;
-
-    listItem.style.left = "0";
-
-    listItem.style.right = "0";
-
-    virtualContainer.appendChild(listItem);
-  }
-};
-
-// ==========================================
-// Fetch Next Page
-// ==========================================
-
-const handleFetchList = async () => {
-  // ----------------------------------------
-  // IMPORTANT:
-  // Prevent multiple requests
-  // ----------------------------------------
-
-  if (isLoading || !hasMore) {
-    return;
-  }
-
-  isLoading = true;
-
-  loadingElement.style.display = "block";
-
-  try {
-    // --------------------------------------
-    // Calculate current page range
-    // --------------------------------------
-
-    const start = (page - 1) * ITEMS_PER_PAGE;
-
-    const end = page * ITEMS_PER_PAGE;
-
-    console.log(`Fetching page ${page}: ${start} → ${end}`);
-
-    // --------------------------------------
-    // Fetch data
-    // --------------------------------------
-
-    const list = await fetchList(start, end);
-
-    // --------------------------------------
-    // No more data
-    // --------------------------------------
-
-    if (!list || list.length === 0) {
-      hasMore = false;
-
+function typeLoop() {
+  const current = phrases[pi];
+  if (!deleting) {
+    ci++;
+    renderCode(current.slice(0, ci));
+    if (ci === current.length) {
+      deleting = true;
+      setTimeout(typeLoop, 1600);
       return;
     }
-
-    // --------------------------------------
-    // Add new items
-    // --------------------------------------
-
-    items.push(...list);
-
-    console.log("Total items:", items.length);
-
-    // --------------------------------------
-    // IMPORTANT:
-    // Increment page ONLY after successful
-    // fetch.
-    // --------------------------------------
-
-    page++;
-
-    // --------------------------------------
-    // Re-render virtual list
-    // --------------------------------------
-
-    renderVirtualList();
-  } catch (error) {
-    console.error("Error fetching list:", error);
-  } finally {
-    isLoading = false;
-
-    loadingElement.style.display = "none";
-  }
-};
-
-// ==========================================
-// Scroll Handler
-// ==========================================
-
-const handleScroll = () => {
-  // ----------------------------------------
-  // 1. Update virtualized DOM
-  // ----------------------------------------
-
-  renderVirtualList();
-
-  // ----------------------------------------
-  // 2. Calculate distance from bottom
-  // ----------------------------------------
-
-  const scrollTop = formList.scrollTop;
-
-  const viewportHeight = formList.clientHeight;
-
-  const totalHeight = items.length * ITEM_HEIGHT;
-
-  const distanceFromBottom = totalHeight - (scrollTop + viewportHeight);
-
-  // ----------------------------------------
-  // 3. Convert distance into item count
-  // ----------------------------------------
-
-  const itemsRemaining = Math.ceil(distanceFromBottom / ITEM_HEIGHT);
-
-  console.log("Items remaining:", itemsRemaining);
-
-  // ----------------------------------------
-  // 4. Load next page when we're close
-  // ----------------------------------------
-
-  if (itemsRemaining <= LOAD_MORE_THRESHOLD) {
-    handleFetchList();
-  }
-};
-
-// ==========================================
-// Throttle scroll listener
-// ==========================================
-
-const throttle = (func, limit) => {
-  let lastRan = false;
-
-  return function (...args) {
-    const context = this;
-
-    if (!lastRan) {
-      func.apply(context, args);
-      lastRan = true;
-
-      setTimeout(() => {
-        lastRan = false;
-      }, limit);
+  } else {
+    ci--;
+    renderCode(current.slice(0, ci));
+    if (ci === 0) {
+      deleting = false;
+      pi = (pi + 1) % phrases.length;
     }
-  };
-};
-
-// ==========================================
-// Attach scroll listener ONCE
-// ==========================================
-
-formList.addEventListener("scroll", throttle(handleScroll, 100));
-// ==========================================
-// Initial Load
-// ==========================================
-
-handleFetchList();
-
-const worker = new Worker("worker.js");
-
-worker.onmessage = (event) => {
-  console.log("Message from worker:", event.data);
-};
-
-worker.postMessage("Hello from main thread!");
-
-const controller = new AbortController();
-
-const timeout = setTimeout(() => {
-  controller.abort();
-}, 100);
-
-try {
-  const response = await fetch("https://dummyjson.com/products", {
-    signal: controller.signal,
-  });
-} finally {
-  clearTimeout(timeout);
+  }
+  setTimeout(typeLoop, deleting ? 28 : 45);
 }
+typeLoop();
+
+// Marquee content
+const techs = [
+  {
+    n: "React",
+    p: "M9 12l2 2 4-4",
+  },
+  {
+    n: "TypeScript",
+    p: "M13 2L3 14h7l-1 8 10-12h-7l1-8z",
+  },
+  {
+    n: "Next.js",
+    p: "M12 2a10 10 0 100 20 10 10 0 000-20z",
+  },
+  {
+    n: "Redux Toolkit",
+    p: "M4 12l8-8 8 8-8 8-8-8z",
+  },
+  {
+    n: "Node.js",
+    p: "M12 2l9 5v10l-9 5-9-5V7l9-5z",
+  },
+  {
+    n: "Express.js",
+    p: "M4 12h16M12 4v16",
+  },
+  {
+    n: "GraphQL",
+    p: "M12 2l9 5v10l-9 5-9-5V7l9-5z",
+  },
+  {
+    n: "MongoDB",
+    p: "M12 2c-2 4-4 7-4 11 0 4 3 7 8 9-1-4 0-7 2-11 1-3 0-6-6-9z",
+  },
+  {
+    n: "MySQL",
+    p: "M4 7h16v10H4z",
+  },
+  {
+    n: "AWS",
+    p: "M4 16c5 3 11 3 16 0",
+  },
+  {
+    n: "Docker",
+    p: "M3 13h18c-1 5-4 8-9 8-5 0-8-3-9-8z",
+  },
+  {
+    n: "Webpack",
+    p: "M12 2l9 5v10l-9 5-9-5V7l9-5z",
+  },
+];
+const track = document.getElementById("marqueeTrack");
+function buildMarquee() {
+  let html = "";
+  [...techs, ...techs].forEach((t) => {
+    html += `<span class="mq-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="${t.p}"/></svg>${t.n}</span>`;
+  });
+  track.innerHTML = html;
+}
+buildMarquee();
+
+// Carousel
+const carTrack = document.getElementById("carTrack");
+const cards = carTrack.querySelectorAll(".project-card");
+const dotsWrap = document.getElementById("carDots");
+let current = 0;
+let autoplayTimer;
+
+cards.forEach((_, i) => {
+  const dot = document.createElement("button");
+  dot.className = "car-dot" + (i === 0 ? " active" : "");
+  dot.setAttribute("aria-label", "Go to project " + (i + 1));
+  dot.addEventListener("click", () => goTo(i));
+  dotsWrap.appendChild(dot);
+});
+const dots = dotsWrap.querySelectorAll(".car-dot");
+
+function goTo(i) {
+  current = (i + cards.length) % cards.length;
+  carTrack.style.transform = `translateX(-${current * 100}%)`;
+  dots.forEach((d, idx) => d.classList.toggle("active", idx === current));
+  restartAutoplay();
+}
+function restartAutoplay() {
+  clearInterval(autoplayTimer);
+  autoplayTimer = setInterval(() => goTo(current + 1), 5000);
+}
+document
+  .getElementById("carNext")
+  .addEventListener("click", () => goTo(current + 1));
+document
+  .getElementById("carPrev")
+  .addEventListener("click", () => goTo(current - 1));
+const carouselEl = document.getElementById("carousel");
+carouselEl.addEventListener("mouseenter", () => clearInterval(autoplayTimer));
+carouselEl.addEventListener("mouseleave", restartAutoplay);
+
+// touch swipe
+let touchStartX = 0;
+carTrack.addEventListener(
+  "touchstart",
+  (e) => (touchStartX = e.touches[0].clientX),
+  { passive: true },
+);
+carTrack.addEventListener(
+  "touchend",
+  (e) => {
+    const diff = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(diff) > 40) diff < 0 ? goTo(current + 1) : goTo(current - 1);
+  },
+  { passive: true },
+);
+
+restartAutoplay();
