@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Piyush Fokvat — Software Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="index.js" defer></script>
+  </head>
+  <body>
+    <header class="nav" id="siteNav">
+      <div class="nav-inner">
+        <a href="#top" class="brand"
+          ><span class="brand-mark">PF</span> Piyush Fokvat</a
+        >
+        <nav class="links">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#work">Work</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="nav-cta">
+          <a
+            href="./Piyush_Fokvat_Resume.pdf"
+            class="btn btn-ghost btn-sm"
+            download
+            >Résumé</a
+          >
+          <a href="#contact" class="btn btn-primary btn-sm">Let's talk</a>
+          <button class="hamburger" id="hamburger" aria-label="Open menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+      <a href="./Piyush_Fokvat_Resume.pdf" class="btn btn-primary" download
+        >Download Résumé</a
+      >
+    </div>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow"
+              ><span class="dot"></span>Available for new roles · On-Site /
+              Hybrid</span
+            >
+            <h1>
+              Building scalable, high-performance products from
+              <span class="accent">frontend to backend</span>.
+            </h1>
+
+            <p class="lead">
+              I'm a full stack developer who turns ideas into reliable,
+              user-focused applications — building polished React interfaces,
+              scalable Node.js APIs, and cloud-powered systems designed for
+              performance and growth.
+            </p>
+            <div class="code-line mono" id="codeLine"></div>
+            <div class="hero-cta">
+              <a href="#work" class="btn btn-accent">View my work →</a>
+              <a href="#contact" class="btn btn-ghost">Get in touch</a>
+            </div>
+            <div class="stats-row">
+              <div class="stat"><b>4+</b><span>YEARS EXP.</span></div>
+              <div class="stat"><b>10+</b><span>PROJECTS SHIPPED</span></div>
+              <div class="stat"><b>12</b><span>TECHNOLOGIES</span></div>
+              <div class="stat"><b>4</b><span>TEAMS COLLABORATED</span></div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="browser-frame">
+              <div class="browser-bar">
+                <span class="bdot b1"></span><span class="bdot b2"></span
+                ><span class="bdot b3"></span>
+                <span class="browser-url mono">piyushfokvat.dev/about</span>
+              </div>
+              <div class="avatar-wrap">
+                <div class="avatar">PF</div>
+                <div class="float-badge fb1">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M9 12l2 2 4-4" />
+                    <circle cx="12" cy="12" r="10" />
+                  </svg>
+                  React
+                </div>
+                <div class="float-badge fb2">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" />
+                  </svg>
+                  TypeScript
+                </div>
+                <div class="float-badge fb3">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3 3" />
+                  </svg>
+                  Node
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="section-pad about-alt" id="about">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="section-eyebrow">01 — ABOUT</span>
+            <h2>Four years of building scalable products end to end.</h2>
+          </div>
+
+          <div class="about-grid">
+            <div class="about-text reveal">
+              <p>
+                I'm a <strong>Full Stack Software Developer</strong> with 4+
+                years of experience building scalable web applications,
+                automation platforms, and cloud-backed systems. I work across
+                the stack — from responsive React interfaces and reusable
+                component libraries to Node.js APIs, databases, and AWS-powered
+                backend services.
+              </p>
+
+              <p>
+                At <strong>Samsung</strong>, I've worked on large-scale
+                platforms supporting millions of content records, built
+                Micro-Frontend architectures using Webpack Module Federation,
+                and developed automation systems using React, Node.js, Python,
+                and AWS Lambda. I enjoy owning products end to end —
+                architecture, development, performance optimization, deployment,
+                and production support.
+              </p>
+
+              <p>
+                I care about building systems that are not only functional, but
+                also fast, maintainable, and easy to scale. Whether it's
+                improving Core Web Vitals, designing REST APIs, optimizing
+                backend workflows, or simplifying developer experience, I like
+                solving problems across the entire product lifecycle.
+              </p>
+            </div>
+
+            <div class="timeline reveal">
+              <div class="tl-item current">
+                <div class="tl-role">
+                  Software Engineer
+                  <!-- <span class="tl-current-tag">CURRENT</span> -->
+                </div>
+
+                <div class="tl-meta">Samsung · Jun 2022 — Aug 2026</div>
+
+                <div class="tl-desc">
+                  Building scalable full-stack platforms using React, Node.js,
+                  Python, AWS, Micro Frontends, OpenSearch, Docker, and CI/CD.
+                </div>
+              </div>
+
+              <div class="tl-item">
+                <div class="tl-role">Frontend Developer Intern</div>
+
+                <div class="tl-meta">
+                  Global Action Alliance · Oct 2021 — May 2022
+                </div>
+
+                <div class="tl-desc">
+                  Built React and Redux analytics dashboards, reusable UI
+                  components, and automated deployment pipelines on AWS and
+                  Netlify.
+                </div>
+              </div>
+
+              <div class="tl-item">
+                <div class="tl-role">B.Tech, Mathematics & Computing</div>
+
+                <div class="tl-meta">
+                  Delhi Technological University · 2018 — 2022
+                </div>
+
+                <div class="tl-desc">
+                  Built a strong foundation in software engineering, data
+                  structures, algorithms, mathematics, and computer science.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section class="section-pad" id="skills">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="section-eyebrow">02 — SKILLS</span>
+            <h2>Building across the entire stack.</h2>
+            <p>
+              From responsive frontend experiences to scalable backend services,
+              cloud infrastructure, and production-ready architectures.
+            </p>
+          </div>
+
+          <div class="skills-grid">
+            <!-- Frontend & Core Skills -->
+            <div class="skills-card core reveal">
+              <h3>Frontend & Core <span class="tag">DAILY USE</span></h3>
+
+              <div class="skill-row" data-level="95">
+                <div class="skill-top">
+                  <b>JavaScript / TypeScript</b><span>95%</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill"></div>
+                </div>
+              </div>
+
+              <div class="skill-row" data-level="92">
+                <div class="skill-top"><b>React.js</b><span>92%</span></div>
+                <div class="bar-track">
+                  <div class="bar-fill"></div>
+                </div>
+              </div>
+
+              <div class="skill-row" data-level="88">
+                <div class="skill-top">
+                  <b>Redux Toolkit</b><span>88%</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill"></div>
+                </div>
+              </div>
+
+              <div class="skill-row" data-level="86">
+                <div class="skill-top"><b>HTML5 / CSS3</b><span>86%</span></div>
+                <div class="bar-track">
+                  <div class="bar-fill"></div>
+                </div>
+              </div>
+
+              <div class="skill-row" data-level="52">
+                <div class="skill-top"><b>Next.js</b><span>52%</span></div>
+                <div class="bar-track">
+                  <div class="bar-fill"></div>
+                </div>
+              </div>
+
+              <div class="skill-row" data-level="85">
+                <div class="skill-top">
+                  <b>Web Performance</b><span>85%</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Backend, Cloud & Architecture -->
+            <div class="skills-card prog reveal">
+              <h3>
+                Backend & Cloud
+                <span class="tag">FULL STACK</span>
+              </h3>
+
+              <div class="skill-row" data-level="90">
+                <div class="skill-top">
+                  <b>Node.js / Express.js</b><span>90%</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill"></div>
+                </div>
+              </div>
+
+              <div class="skill-row" data-level="88">
+                <div class="skill-top">
+                  <b>REST APIs / GraphQL</b><span>88%</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill"></div>
+                </div>
+              </div>
+
+              <div class="skill-row" data-level="72">
+                <div class="skill-top">
+                  <b>MongoDB / MySQL</b><span>72%</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill"></div>
+                </div>
+              </div>
+
+              <div class="skill-row" data-level="80">
+                <div class="skill-top"><b>AWS</b><span>80%</span></div>
+                <div class="bar-track">
+                  <div class="bar-fill"></div>
+                </div>
+              </div>
+
+              <div class="skill-row" data-level="82">
+                <div class="skill-top">
+                  <b>Docker / CI/CD</b><span>82%</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill"></div>
+                </div>
+              </div>
+
+              <div class="skill-row" data-level="60">
+                <div class="skill-top">
+                  <b>System Design</b><span>60%</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MARQUEE -->
+      <section class="marquee-section">
+        <p class="marquee-label mono">TOOLS &amp; TECHNOLOGIES I WORK WITH</p>
+        <div class="marquee-outer">
+          <div class="marquee-track" id="marqueeTrack">
+            <!-- duplicated in JS for seamless loop -->
+          </div>
+        </div>
+      </section>
+
+      <!-- WORK -->
+      <section class="section-pad work-alt" id="work">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="section-eyebrow">03 — SELECTED WORK</span>
+            <h2>Products and systems I've built at scale.</h2>
+            <p>
+              A selection of full-stack platforms, automation systems, and
+              developer tools I've worked on across frontend, backend, cloud,
+              and AI.
+            </p>
+          </div>
+
+          <div class="carousel reveal" id="carousel">
+            <div class="carousel-track-outer">
+              <div class="carousel-track" id="carTrack">
+                <!-- Project 1 -->
+                <div class="project-card">
+                  <div class="project-inner">
+                    <div class="project-shot">
+                      <div class="mock-window">
+                        <div class="browser-bar">
+                          <span class="bdot b1"></span>
+                          <span class="bdot b2"></span>
+                          <span class="bdot b3"></span>
+                          <span class="browser-url mono">acr-platform</span>
+                        </div>
+
+                        <div
+                          class="mock-body"
+                          style="
+                            background: linear-gradient(
+                              135deg,
+                              #4f46e5,
+                              #8b7cf6
+                            );
+                          "
+                        >
+                          <div
+                            class="mock-block"
+                            style="width: 42%; height: 14px"
+                          ></div>
+
+                          <div
+                            class="mock-block"
+                            style="width: 72%; height: 36px"
+                          ></div>
+
+                          <div style="display: flex; gap: 10px; flex: 1">
+                            <div class="mock-block" style="flex: 1"></div>
+                            <div class="mock-block" style="flex: 1"></div>
+                            <div class="mock-block" style="flex: 1"></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="project-info">
+                      <div class="project-num mono">01 / 04</div>
+
+                      <h3>ACR Content Management Platform</h3>
+
+                      <p>
+                        Re-architected a large-scale content management
+                        dashboard supporting 2M+ content records, third-party
+                        ingestion APIs, OpenSearch indexing, and real-time
+                        service monitoring.
+                      </p>
+
+                      <div class="tag-row">
+                        <span class="tag-chip">React</span>
+                        <span class="tag-chip">Node.js</span>
+                        <span class="tag-chip">OpenSearch</span>
+                        <span class="tag-chip">Micro Frontends</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card">
+                  <div class="project-inner">
+                    <div class="project-shot">
+                      <div class="mock-window">
+                        <div class="browser-bar">
+                          <span class="bdot b1"></span>
+                          <span class="bdot b2"></span>
+                          <span class="bdot b3"></span>
+                          <span class="browser-url mono">ott-automation</span>
+                        </div>
+
+                        <div
+                          class="mock-body"
+                          style="
+                            background: linear-gradient(
+                              135deg,
+                              #059669,
+                              #3fbe94
+                            );
+                          "
+                        >
+                          <div
+                            class="mock-block"
+                            style="width: 55%; height: 16px"
+                          ></div>
+
+                          <div
+                            class="mock-block"
+                            style="width: 90%; height: 60px"
+                          ></div>
+
+                          <div
+                            class="mock-block"
+                            style="width: 62%; height: 14px"
+                          ></div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="project-info">
+                      <div class="project-num mono">02 / 04</div>
+
+                      <h3>OTT Automation Platform</h3>
+
+                      <p>
+                        Built a full-stack automation framework that manages the
+                        complete request lifecycle and streamlines third-party
+                        content delivery, improving onboarding throughput by
+                        80%.
+                      </p>
+
+                      <div class="tag-row">
+                        <span class="tag-chip">React</span>
+                        <span class="tag-chip">Node.js</span>
+                        <span class="tag-chip">Python</span>
+                        <span class="tag-chip">AWS Lambda</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card">
+                  <div class="project-inner">
+                    <div class="project-shot">
+                      <div class="mock-window">
+                        <div class="browser-bar">
+                          <span class="bdot b1"></span>
+                          <span class="bdot b2"></span>
+                          <span class="bdot b3"></span>
+                          <span class="browser-url mono"
+                            >bill-verification</span
+                          >
+                        </div>
+
+                        <div
+                          class="mock-body"
+                          style="
+                            background: linear-gradient(
+                              135deg,
+                              #b45309,
+                              #f5bd4f
+                            );
+                          "
+                        >
+                          <div style="display: flex; gap: 10px">
+                            <div
+                              class="mock-block"
+                              style="
+                                width: 60px;
+                                height: 60px;
+                                border-radius: 12px;
+                              "
+                            ></div>
+
+                            <div
+                              style="
+                                flex: 1;
+                                display: flex;
+                                flex-direction: column;
+                                gap: 8px;
+                              "
+                            >
+                              <div
+                                class="mock-block"
+                                style="height: 14px; width: 80%"
+                              ></div>
+
+                              <div
+                                class="mock-block"
+                                style="height: 14px; width: 60%"
+                              ></div>
+                            </div>
+                          </div>
+
+                          <div
+                            class="mock-block"
+                            style="width: 100%; height: 60px"
+                          ></div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="project-info">
+                      <div class="project-num mono">03 / 04</div>
+
+                      <h3>Automated Bill Verification Pipeline</h3>
+
+                      <p>
+                        Engineered an automated pipeline to parse and validate
+                        invoices against system records, maintain audit history,
+                        and trigger event-driven notifications — reducing manual
+                        verification effort by 70%.
+                      </p>
+
+                      <div class="tag-row">
+                        <span class="tag-chip">Node.js</span>
+                        <span class="tag-chip">PDF Processing</span>
+                        <span class="tag-chip">AWS</span>
+                        <span class="tag-chip">Event-Driven</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-card">
+                  <div class="project-inner">
+                    <div class="project-shot">
+                      <div class="mock-window">
+                        <div class="browser-bar">
+                          <span class="bdot b1"></span>
+                          <span class="bdot b2"></span>
+                          <span class="bdot b3"></span>
+                          <span class="browser-url mono">helpx-ai</span>
+                        </div>
+
+                        <div
+                          class="mock-body"
+                          style="
+                            background: linear-gradient(
+                              135deg,
+                              #3730a3,
+                              #4f46e5
+                            );
+                          "
+                        >
+                          <div
+                            class="mock-block"
+                            style="width: 100%; height: 90px"
+                          ></div>
+
+                          <div style="display: flex; gap: 10px">
+                            <div
+                              class="mock-block"
+                              style="flex: 1; height: 30px"
+                            ></div>
+
+                            <div
+                              class="mock-block"
+                              style="flex: 1; height: 30px"
+                            ></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="project-info">
+                      <div class="project-num mono">04 / 04</div>
+
+                      <h3>HelpX — AI Knowledge Retrieval Agent</h3>
+
+                      <p>
+                        Built an internal AI assistant that indexes
+                        documentation into a vector store and uses semantic
+                        search, embeddings, RAG, and LLM-powered response
+                        generation to answer context-aware user queries.
+                      </p>
+
+                      <div class="tag-row">
+                        <span class="tag-chip">LLM</span>
+                        <span class="tag-chip">RAG</span>
+                        <span class="tag-chip">Node.js</span>
+                        <span class="tag-chip">Vector Embeddings</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-nav">
+              <div class="car-dots" id="carDots"></div>
+
+              <div class="car-arrows">
+                <button
+                  class="car-btn"
+                  id="carPrev"
+                  aria-label="Previous project"
+                >
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M15 18l-6-6 6-6" />
+                  </svg>
+                </button>
+
+                <button class="car-btn" id="carNext" aria-label="Next project">
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M9 18l6-6-6-6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="section-pad" id="contact">
+        <div class="wrap">
+          <div class="contact-wrap reveal">
+            <div class="contact-left">
+              <span class="section-eyebrow">04 — CONTACT</span>
+
+              <h2>Have an opportunity in mind? Let's connect.</h2>
+
+              <p>
+                I'm open to full-time Full Stack Software Developer
+                opportunities where I can work across frontend, backend, cloud,
+                and scalable system architecture. Feel free to reach out — email
+                is the fastest way to connect with me.
+              </p>
+
+              <div class="contact-actions">
+                <a href="mailto:piyush.dtu22@gmail.com" class="btn btn-white">
+                  Email me ↗
+                </a>
+
+                <a
+                  href="./Piyush_Fokvat_Resume.pdf"
+                  class="btn btn-outline-w"
+                  download
+                >
+                  Download résumé
+                </a>
+              </div>
+            </div>
+
+            <div class="social-grid">
+              <!-- LinkedIn -->
+              <a
+                href="https://www.linkedin.com/in/fokvat"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-card"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M20.45 20.45h-3.56v-5.58c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.15 1.45-2.15 2.94v5.68H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.28 2.38 4.28 5.47v6.27zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.55V9h3.57v11.45z"
+                  />
+                </svg>
+
+                <b>LinkedIn</b>
+                <span>Connect professionally ↗</span>
+              </a>
+
+              <!-- GitHub -->
+              <a
+                href="https://github.com/fokvat"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-card"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.34-1.28-1.69-1.28-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a10.9 10.9 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.8 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.07.78 2.16v3.2c0 .32.21.67.8.56A11.5 11.5 0 0 0 23.5 12c0-6.35-5.15-11.5-11.5-11.5z"
+                  />
+                </svg>
+
+                <b>GitHub</b>
+                <span>Explore my code ↗</span>
+              </a>
+
+              <!-- Portfolio / Projects -->
+              <a href="#work" class="social-card">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <rect x="3" y="4" width="18" height="16" rx="2" />
+                  <path d="M8 2v4M16 2v4M3 9h18" />
+                </svg>
+
+                <b>Projects</b>
+                <span>View selected work ↗</span>
+              </a>
+
+              <!-- Email -->
+              <a href="mailto:piyush.dtu22@gmail.com" class="social-card">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-13zm2.2.5 7.8 6.2 7.8-6.2H4.2zM20 7.4l-8 6.35L4 7.4V18.5c0 .28.22.5.5.5h15a.5.5 0 0 0 .5-.5V7.4z"
+                  />
+                </svg>
+
+                <b>Email</b>
+                <span>piyush.dtu22@gmail.com</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-inner">
+        <p>
+          © <span id="year"></span> Piyush Fokvat. Designed &amp; built with
+          plain HTML/CSS/JS.
+        </p>
+
+        <div class="footer-links">
+          <!-- LinkedIn -->
+          <a
+            href="https://www.linkedin.com/in/fokvat"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M20.45 20.45h-3.56v-5.58c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.15 1.45-2.15 2.94v5.68H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.28 2.38 4.28 5.47v6.27zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.55V9h3.57v11.45z"
+              />
+            </svg>
+          </a>
+
+          <!-- GitHub -->
+          <a
+            href="https://github.com/fokvat"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.34-1.28-1.69-1.28-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a10.9 10.9 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.8 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.07.78 2.16v3.2c0 .32.21.67.8.56A11.5 11.5 0 0 0 23.5 12c0-6.35-5.15-11.5-11.5-11.5z"
+              />
+            </svg>
+          </a>
+
+          <!-- Email -->
+          <a href="mailto:piyush.dtu22@gmail.com" aria-label="Email">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-13zm2.2.5 7.8 6.2 7.8-6.2H4.2zM20 7.4l-8 6.35L4 7.4V18.5c0 .28.22.5.5.5h15a.5.5 0 0 0 .5-.5V7.4z"
+              />
+            </svg>
+          </a>
+        </div>
+
+        <a href="#top" class="back-top">↑ Back to top</a>
+      </div>
+    </footer>
+  </body>
+</html>

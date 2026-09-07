@@ -775,9 +775,17 @@ nav.links a:hover::after {
 
 .marquee-track {
   display: flex;
-  gap: 52px;
   width: max-content;
   animation: scroll 26s linear infinite;
+  will-change: transform;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 52px;
+  flex-shrink: 0;
+  padding-right: 52px;
 }
 
 .marquee-track:hover {
@@ -1275,4 +1283,9 @@ footer {
 .mobile-menu .btn {
   margin-top: 24px;
   justify-content: center;
+}
+
+/* Prevent background scrolling while the mobile menu is open. */
+body.menu-open {
+  overflow: hidden;
 }
